@@ -1,9 +1,9 @@
-// Keymaster, access Keychain secrets guarded by TouchID
+// Keymaster, access Keychain secrets guarded by TouchID (or the login password as a fallback)
 //
 import Foundation
 import LocalAuthentication
 
-let policy = LAPolicy.deviceOwnerAuthenticationWithBiometrics
+let policy = LAPolicy.deviceOwnerAuthentication
 
 func setPassword(key: String, password: String) -> Bool {
   let query: [String: Any] = [
@@ -66,7 +66,7 @@ func main() {
 
   var error: NSError?
   guard context.canEvaluatePolicy(policy, error: &error) else {
-    print("This Mac doesn't support deviceOwnerAuthenticationWithBiometrics")
+    print("This Mac can't authenticate the user: \(error?.localizedDescription ?? "Unknown error")")
     exit(EXIT_FAILURE)
   }
 
