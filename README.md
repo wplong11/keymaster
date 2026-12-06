@@ -35,6 +35,8 @@ Put the binary somewhere in your path.
 
 The first time you `get` the secret, you should "always allow" the `keymaster` binary. Upon subsequent accesses, you will always be prompted for TouchID in order to access the secret.
 
+If TouchID is not available (for example, the lid is closed and there is no external TouchID keyboard), macOS asks for your login password instead. You can also choose "Use Password..." in the TouchID dialog.
+
 To change the secret, you can use the `Keychain Access.app` that comes with your Mac.
 
 You can use `keymaster` in bash scripts or Automator Workflows, or wherever you need secure access to a secret.
